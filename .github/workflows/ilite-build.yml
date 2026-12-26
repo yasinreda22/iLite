@@ -1,0 +1,18 @@
+name: iLite Cloud Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  check-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify iLite scripts
+        run: |
+          python3 scripts/check-device.py || true
+          test -f ILITE.md
+          test -f kernel/frame_pace.h
+          test -f kernel/home_cores.h
