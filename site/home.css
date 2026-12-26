@@ -204,8 +204,7 @@ h1 span { color: var(--green); }
 .roadmap-status { display: inline-flex; align-items: center; padding: 5px 8px; border-radius: 999px; font-size: 10px; font-weight: 620; }
 .roadmap-status.supported { color: #31764f; background: #e8f3e9; }
 .roadmap-status.progress { color: #667989; background: #edf1f4; }
-.roadmap-status.planned { color: #68746c; background: #eef1ee; }
-.roadmap-status.final-boss { color: #6b6378; background: #f0edf4; }
+.roadmap-status.experiment { color: #6b6378; background: #f0edf4; }
 .bottom-note {
   width: min(1140px, calc(100% - 64px));
   min-height: 82px;
