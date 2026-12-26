@@ -21,7 +21,7 @@ concurrency:
 jobs:
   # Package the same static tree on pull requests without publishing unmerged content.
   verify:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
     name: deploy
     runs-on: ubuntu-latest
     permissions:
@@ -33,7 +33,7 @@ jobs:
           path: site
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
