@@ -97,7 +97,7 @@ class PrHygieneTest(unittest.TestCase):
             "GIT_CONFIG_NOSYSTEM": "1",
         }
         proc = subprocess.run(
-            ["git", "-C", str(self.repo), *args],
+            ["git", "-c", "commit.gpgsign=false", "-C", str(self.repo), *args],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
