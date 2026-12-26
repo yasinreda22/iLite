@@ -39,9 +39,11 @@ class ApkVersion(unittest.TestCase):
         args = (self.root / "args").read_text().splitlines()
         self.assertEqual(args[args.index("--version-name") + 1], name)
         self.assertEqual(args[args.index("--version-code") + 1], code)
+        return done
 
     def test_source_archive(self):
-        self.check_version("0.0-unknown", "1")
+        done = self.check_version("0.0-unknown", "1")
+        self.assertIn("build-apk.sh: untagged checkout: using fallback version 0.0-unknown", done.stdout)
 
     def test_missing_git(self):
         (Path(self.env["PATH"]) / "git").unlink()

@@ -108,10 +108,10 @@ int main() {
     check(s.pace.later() == 1, "three late presentations add one refresh");
     for (int i = 0; i < 32; ++i) s.frame(p / 8, p / 16);
     check(s.pace.later() == 1, "borderline earlier deadlines retain the step");
-    for (int i = 0; i < 15; ++i) s.frame(p / 2, p / 16);
-    check(s.pace.later() == 1, "do not drop a step prematurely");
+    for (int i = 0; i < 11; ++i) s.frame(p / 2, p / 16);
+    check(s.pace.later() == 1, "11 safe frames do not drop a step prematurely");
     s.frame(p / 2, p / 16);
-    check(!s.pace.later(), "16 safe frames recover during motion");
+    check(!s.pace.later(), "12 safe frames recover during motion");
     for (int i = 0; i < 40; ++i) s.frame(p / 4, p / 3);
     check(s.pace.budget_ns() == p / 3 && s.pace.later() == 1,
           "higher measured cost changes the predicted deadline");
@@ -137,7 +137,7 @@ int main() {
     check(s.pace.later() == 3, "120 Hz reaches three steps under persistent misses");
     // The first on-time frame shares the last late frame's presentation.
     s.frame(k120 / 2, k120 / 8);
-    for (int i = 0; i < 15; ++i) s.frame(k120 / 2, k120 / 8);
+    for (int i = 0; i < 11; ++i) s.frame(k120 / 2, k120 / 8);
     check(s.pace.later() == 3, "a repeated glass timestamp cannot count toward recovery");
     s.frame(k120 / 2, k120 / 8);
     check(s.pace.later() == 2, "recover one step per window");

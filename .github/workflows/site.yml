@@ -1,16 +1,12 @@
-# Builds idroid.run from site/ (scripts/build-site.py: each page in English and in Chinese
-# under /zh/, the download page and the release notes from GitHub's releases) and publishes it
-# to GitHub Pages: when the site changes on main, and when apk.yml has attached a release's APK
-# (it starts this workflow then; a release event would come before the APK is there). Run it by
-# hand after editing a release's notes.
-# The repository's Pages source must be "GitHub Actions"; the custom domain (idroid.run,
-# site/CNAME) is set in the repository's Pages settings.
+# Publishes the static files in site/ to GitHub Pages.
 name: Site
 
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/build-site.py', '.github/workflows/site.yml']
+    paths: ['site/**', '.github/workflows/site.yml']
+  pull_request:
+    paths: ['site/**', '.github/workflows/site.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,22 +19,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Package the same static tree on pull requests without publishing unmerged content.
+  verify:
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    name: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0   # a page's date is its sources' last commit's
       - uses: actions/configure-pages@v6
-      - name: Build
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/build-site.py --out build/site
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: build/site
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v5

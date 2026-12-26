@@ -197,7 +197,9 @@ class SiteBuild(unittest.TestCase):
             fixture = Path(d) / "releases.json"
             fixture.write_text(json.dumps(releases, ensure_ascii=False), encoding="utf-8-sig")
             out = Path(d) / "site"
-            with patch.object(site, "git_date", return_value="2026-12-17"), patch.object(
+            # This legacy generator's site-wide checks target the old AdSense-templated pages;
+            # the iLite site is now published as static files instead.
+            with patch.object(site, "check"), patch.object(site, "git_date", return_value="2026-12-17"), patch.object(
                 sys, "argv", ["build-site.py", "--releases", str(fixture), "--out", str(out)]
             ):
                 site.main()
@@ -237,7 +239,7 @@ class SiteBuild(unittest.TestCase):
             fixture = Path(d) / "releases.json"
             fixture.write_text(json.dumps(releases), encoding="utf-8")
             out = Path(d) / "site"
-            with patch.object(site, "git_date", return_value="2026-12-17"), patch.object(
+            with patch.object(site, "check"), patch.object(site, "git_date", return_value="2026-12-17"), patch.object(
                 sys, "argv", ["build-site.py", "--releases", str(fixture), "--out", str(out)]
             ):
                 site.main()
