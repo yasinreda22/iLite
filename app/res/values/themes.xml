@@ -7,6 +7,16 @@
         <item name="android:dialogTheme">@style/Idroid.Dialog</item>
     </style>
 
+    <style name="Theme.Home" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/home_background</item>
+        <item name="android:colorBackground">@color/home_background</item>
+        <item name="android:statusBarColor">@color/home_background</item>
+        <item name="android:navigationBarColor">@color/home_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#83C99A</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
     <!-- The settings and the first-run guide: black with the app's palette, and the app's own
          dialog style. Widgets the screens create by hand (Switch, SeekBar, ProgressBar,
          AlertDialog) take their colours from here, so none falls back to the system's accent. -->
