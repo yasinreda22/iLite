@@ -343,19 +343,28 @@ jobs:
                   fi ;;
             *) BASE=$(git merge-base origin/main HEAD) ;;
           esac
-          [ "$BASE" != "$(git rev-parse HEAD)" ] || BASE=$(git rev-parse HEAD^)
+          if [ "$BASE" = "$(git rev-parse HEAD)" ]; then
+            if git rev-parse -q --verify HEAD^ >/dev/null 2>&1; then
+              BASE=$(git rev-parse HEAD^)
+            else
+              echo "::notice::no earlier commit is available for an ikernel comparison"
+              echo "compare=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "compare=true" >> "$GITHUB_OUTPUT"
           echo "base: $(git log -1 --format='%h %s' "$BASE")"
           TREE=$(git rev-parse "$BASE:kernel" "$BASE:guest/installer/adhoc_sign.h" "$BASE:CMakeLists.txt" "$BASE:scripts/build.sh" 2>/dev/null | sha256sum | cut -d' ' -f1)
           echo "sha=$BASE" >> "$GITHUB_OUTPUT"
           echo "key=ikernel-base-${NDK_VERSION}-${TREE}" >> "$GITHUB_OUTPUT"
       - uses: actions/cache/restore@v6
         id: base-cache
-        if: needs.plan.outputs.bench == 'true'
+        if: steps.base.outputs.compare == 'true'
         with:
           path: build/android/ikernel-base
           key: ${{ steps.base.outputs.key }}
       - name: ikernel of the base
-        if: needs.plan.outputs.bench == 'true' && steps.base-cache.outputs.cache-hit != 'true'
+        if: steps.base.outputs.compare == 'true' && steps.base-cache.outputs.cache-hit != 'true'
         env:
           BASE: ${{ steps.base.outputs.sha }}
         run: |
