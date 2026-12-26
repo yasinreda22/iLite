@@ -12,6 +12,19 @@
         <item name="android:dialogTheme">@style/Idroid.Dialog</item>
     </style>
 
+    <style name="Theme.Home" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/home_background</item>
+        <item name="android:colorBackground">@color/home_background</item>
+        <item name="android:statusBarColor">@color/home_background</item>
+        <item name="android:navigationBarColor">@color/home_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#83C99A</item>
+        <item name="android:windowSplashScreenBackground">@color/home_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenAnimationDuration">400</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
     <!-- Optional Android 12+ Monet wallpaper palette (dark mode). Opt-in via ThemePrefs.monet(). -->
     <style name="Theme.Idroid.Monet" parent="@style/Theme.Idroid">
         <item name="android:windowBackground">@android:color/system_neutral1_1000</item>

@@ -193,7 +193,7 @@ final class UpdateCheck {
         // Only for the one offered: a HEAD of its APK, or its page where the file is not there.
         if (newer != null) {
             String apk = newer.download;
-            if (apk.endsWith(".apk") && !exists(apk, current)) newer = new Release(newer.version, newer.name, newer.notes, newer.page, newer.page, newer.beta);
+            if (!apk.endsWith(".apk") || !exists(apk, current)) newer = null;
         }
         return newer;
     }
@@ -208,7 +208,7 @@ final class UpdateCheck {
 
     /** A release of a tag as the site gives it: the APK by the name the workflow gives it, in the browser as before. */
     private static Release release(String version, String notes, String tag, boolean beta, String current) {
-        return new Release(version, "iDroid " + version, notes, UpdateSite.asset(tag), UpdateSite.page(tag), beta);
+        return new Release(version, "iLite " + version, notes, UpdateSite.asset(tag), UpdateSite.page(tag), beta);
     }
 
     /** Whether the address has the file (a HEAD, not the file). */
@@ -472,11 +472,14 @@ final class UpdateCheck {
             JSONArray assets = j.optJSONArray("assets");
             for (int i = 0; assets != null && i < assets.length(); i++) {
                 JSONObject asset = assets.getJSONObject(i);
-                if (asset.optString("name").toLowerCase(Locale.ROOT).endsWith(".apk")) {
+                String expectedAsset = "iLite-" + tag.replace('/', '-') + ".apk";
+                if (asset.optString("name").equals(expectedAsset)) {
                     download = asset.optString("browser_download_url", page);
                     break;
                 }
             }
+            if (download.equals(page))
+                throw new java.io.IOException("release has no iLite APK");
             String name = j.optString("name", tag);
             String version = beta ? lastWord(name) : tag;
             if (version.startsWith("v") || version.startsWith("V")) version = version.substring(1);

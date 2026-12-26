@@ -145,7 +145,7 @@ public class BackgroundService extends Service {
         playing = on;
         if (session == null) {
             if (!on) return;
-            session = new MediaSession(this, "iDroid");
+            session = new MediaSession(this, "iLite");
             session.setCallback(new MediaSession.Callback() {
                 @Override public void onPlay() { tap(PanelLink.USAGE_PLAY); }
                 @Override public void onPause() { tap(PanelLink.USAGE_PAUSE); }

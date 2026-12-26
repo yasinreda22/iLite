@@ -11,7 +11,7 @@ import java.net.URISyntaxException;
  * on a JVM.
  */
 final class UpdateSite {
-    static final String REPO = "tiann/iDroid";
+    static final String REPO = "yasinreda22/iLite";
     static final String BETA_TAG = "beta";  // the pre-release apk.yml keeps at the latest beta build
     private static final String SITE = "https://github.com/" + REPO;
 
@@ -33,11 +33,11 @@ final class UpdateSite {
 
     /**
      * The APK of the release of a tag, by the name the workflow gives it
-     * (.github/workflows/apk.yml: "iDroid-" and the tag, its slashes as dashes), which makes
-     * a pre-release build's "iDroid-beta.apk".
+     * (.github/workflows/apk.yml: "iLite-" and the tag, its slashes as dashes), which makes
+     * a pre-release build's "iLite-beta.apk".
      */
     static String asset(String tag) {
-        return SITE + "/releases/download/" + tag + "/iDroid-" + tag.replace('/', '-') + ".apk";
+        return SITE + "/releases/download/" + tag + "/iLite-" + tag.replace('/', '-') + ".apk";
     }
 
     /**
